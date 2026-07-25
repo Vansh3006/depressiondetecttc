@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depression Checker</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GL4nvKQbA6xFn1EmDaQMc9wYkN0ad/e6boVwQf+O5aDTSu+OTElwmRrYOxIBFYj" crossorigin="anonymous">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        input[type="text"] {
+            padding: 20px; /* More vertical padding */
+            font-size: 18px;
+            width: 80%; /* Occupy full width */
+            height: 60px; /* Increase height */
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .positive {
+            color: red;
+        }
+
+        .negative {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Depression Checker</h1>
+
+        <!-- Text input area -->
+        <div class="input-group mb-3">
+            <input type="text" id="textInput" class="form-control" placeholder="Enter text here" aria-label="Enter text here" aria-describedby="basic-addon2">
+        </div>
+
+        <!-- Naive Bayes Button and Result -->
+        <button class="btn btn-primary" onclick="checkDepression('nb')">Check with Naive Bayes</button>
+        <div class="result" id="nbResult" style="display: none;">
+            <h5>Naive Bayes Prediction: <span id="nbResultText"></span></h5>
+        </div>
+
+        <!-- Neural Network Button and Result -->
+        <button class="btn btn-secondary" onclick="checkDepression('nn')">Check with Neural Network</button>
+        <div class="result" id="nnResult" style="display: none;">
+            <h5>Neural Network Prediction: <span id="nnResultText"></span></h5>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz4fnFO9gyb4G7aTgi3GVGIwDcHsAkkIomIkkI4fO5dnFDgSS12NYF37kY" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js" integrity="sha384-mQ93RFnLY5mFIbICdR6QOAmP7XAOGgQr4m17CtsTztlSWqLUOcdEpy8Tyc/8sqPo" crossorigin="anonymous"></script>
+
+    <script src="index.js"></script>
+</body>
+</html>
